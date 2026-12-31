@@ -153,7 +153,7 @@ evaluated on the wrong box.
 
 Three independent checks, all run in CI:
 
-- `npm test` — 13 tests. Verifies that every stated optimum is attained at its
+- `npm test` runs 14 tests. It verifies that every stated optimum is attained at its
   stated location to within a few ulps, that compass search started there
   finds nothing better, and that 200 000 random points inside each domain fail
   to beat it. Checks every tabulated Michalewicz optimum by solving the

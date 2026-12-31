@@ -170,6 +170,16 @@ test("michalewicz's known optima are exact, by separability", () => {
   assert.equal(known[10].toFixed(5), '-9.66015');
 });
 
+test('michalewicz preserves exponent bits above the 32-bit boundary', () => {
+  // At pi/2 the single term is -(1/2)^m, which underflows for large m.
+  const x = [Math.PI / 2];
+  assert.ok(close(michalewicz(x, { m: 1 }), -0.5));
+  assert.equal(michalewicz(x, { m: 2 ** 32 }), 0);
+  assert.equal(michalewicz(x, { m: 2 ** 32 + 1 }), 0);
+  // The second term has unit magnitude even at the same large exponent.
+  assert.equal(michalewicz([0, Math.PI / 2], { m: 2 ** 32 }), -1);
+});
+
 test('dimension and type validation rejects wrong input', () => {
   assert.throws(() => branin([1, 2, 3]), RangeError);
   assert.throws(() => shekel([1, 2, 3]), RangeError);

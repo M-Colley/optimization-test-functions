@@ -432,8 +432,9 @@ function powEven(u, m) {
   }
   let r = 1, e = m;
   while (e > 0) {
-    if (e & 1) r *= p;
-    e >>>= 1;
+    if (e % 2 === 1) r *= p;
+    // A bitwise shift would truncate exponents of 2^32 or more.
+    e = Math.floor(e / 2);
     if (e > 0) p *= p;
   }
   return r;
